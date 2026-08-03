@@ -1,0 +1,1363 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="明如、纯姐、李瀚三人 Facebook 投流操作手册">
+  <title>Facebook 三人岗位 SOP 操作手册</title>
+  <style>
+    :root {
+      --ink: #182033;
+      --muted: #667085;
+      --paper: #f3f6fb;
+      --panel: #ffffff;
+      --line: #dfe5ef;
+      --navy: #11234d;
+      --blue: #245bd7;
+      --blue-soft: #eaf0ff;
+      --green: #137a62;
+      --green-soft: #e8f7f2;
+      --amber: #a45f00;
+      --amber-soft: #fff3dd;
+      --red: #b42318;
+      --red-soft: #fff0ee;
+      --shadow: 0 24px 60px rgba(17, 35, 77, .12);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 6%, rgba(36, 91, 215, .14), transparent 28rem),
+        radial-gradient(circle at 90% 80%, rgba(19, 122, 98, .10), transparent 30rem),
+        var(--paper);
+      font-family: Inter, "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+      line-height: 1.6;
+    }
+    body.manual-open { overflow: hidden; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; }
+
+    .app-shell { width: 100%; min-height: 100dvh; display: flex; flex-direction: column; }
+    .topbar {
+      width: 100%;
+      min-height: 70px;
+      padding: 12px clamp(16px, 3vw, 42px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-bottom: 1px solid rgba(223, 229, 239, .9);
+      background: rgba(243, 246, 251, .88);
+      backdrop-filter: blur(18px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .brand-mark { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 13px; color: #fff; background: linear-gradient(145deg, #2f6bea, #173c9d); font-weight: 900; box-shadow: 0 9px 20px rgba(36,91,215,.25); }
+    .brand-title { margin: 0; font-size: 15px; font-weight: 800; }
+    .save-state { color: var(--muted); font-size: 12px; }
+    .toolbar { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+    .btn { min-height: 38px; border: 1px solid var(--line); border-radius: 11px; padding: 8px 13px; color: var(--ink); background: #fff; font-weight: 700; box-shadow: 0 2px 6px rgba(17,35,77,.04); }
+    .btn:hover { transform: translateY(-1px); border-color: #b9c4d6; }
+    .btn:focus-visible, .person-card:focus-visible, .step-tab:focus-visible { outline: 3px solid rgba(36,91,215,.25); outline-offset: 2px; }
+    .btn-primary { color: #fff; border-color: var(--blue); background: var(--blue); }
+    .btn-danger { color: var(--red); }
+    .btn-ghost { background: transparent; box-shadow: none; }
+    .btn-small { min-height: 34px; padding: 6px 10px; font-size: 13px; }
+
+    .landing {
+      flex: 1;
+      width: 100%;
+      min-height: calc(100dvh - 70px);
+      padding: clamp(28px, 5vw, 72px) clamp(18px, 5vw, 72px);
+      display: grid;
+      grid-template-rows: auto auto auto 1fr auto;
+      gap: clamp(24px, 4vh, 42px);
+    }
+    .hero { display: flex; justify-content: space-between; align-items: end; gap: 30px; }
+    .hero-copy { max-width: 900px; }
+    .eyebrow { margin: 0 0 12px; color: var(--blue); font-size: 13px; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+    .hero h1 { margin: 0; font-size: clamp(38px, 6vw, 78px); line-height: 1.04; letter-spacing: -.05em; }
+    .hero p { margin: 18px 0 0; max-width: 780px; color: var(--muted); font-size: clamp(16px, 1.8vw, 20px); }
+    .hero-stamp { flex: 0 0 auto; padding: 12px 16px; border: 1px solid var(--line); border-radius: 14px; color: var(--muted); background: rgba(255,255,255,.72); font-size: 13px; }
+
+    .baseline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .baseline-item { padding: 15px 16px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.80); }
+    .baseline-item strong { display: block; margin-bottom: 4px; color: var(--navy); font-size: 14px; }
+    .baseline-item span { display: block; color: var(--muted); font-size: 13px; }
+
+    .shared-guide { padding: clamp(20px, 3vw, 32px); border: 1px solid var(--line); border-radius: 24px; background: rgba(255,255,255,.92); box-shadow: 0 16px 42px rgba(17,35,77,.07); }
+    .shared-guide-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; }
+    .shared-guide-kicker { margin: 0 0 7px; color: var(--blue); font-size: 12px; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+    .shared-guide h2 { margin: 0; font-size: clamp(26px, 3vw, 40px); letter-spacing: -.035em; }
+    .shared-guide-summary { max-width: 720px; margin: 8px 0 0; color: var(--muted); }
+    .shared-guide-badge { flex: 0 0 auto; padding: 8px 12px; border-radius: 999px; color: var(--blue); background: var(--blue-soft); font-size: 12px; font-weight: 850; }
+    .shared-risk { margin-top: 18px; padding: 14px 16px; border-left: 4px solid var(--red); border-radius: 0 12px 12px 0; color: #7a271a; background: var(--red-soft); font-size: 13px; }
+    .shared-steps { margin-top: 18px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+    .shared-step { min-width: 0; padding: 16px; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+    .shared-step-num { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 10px; color: #fff; background: var(--blue); font-size: 12px; font-weight: 900; }
+    .shared-step h3 { margin: 12px 0 6px; font-size: 17px; }
+    .shared-step > p { margin: 0 0 14px; color: #475467; font-size: 13px; }
+    .shared-step .screenshot-card { margin-top: auto; box-shadow: none; }
+    .shared-step .guide-image { max-height: 250px; }
+
+    .people-grid { min-height: 360px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); }
+    .person-card {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      min-height: 100%;
+      padding: clamp(22px, 3vw, 38px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      text-align: left;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      color: var(--ink);
+      background: rgba(255,255,255,.93);
+      box-shadow: 0 18px 46px rgba(17,35,77,.08);
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+    .person-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .person-card::after { content: ""; position: absolute; width: 220px; height: 220px; right: -110px; top: -110px; border: 42px solid rgba(36,91,215,.06); border-radius: 50%; }
+    .person-card.mingru:hover { border-color: rgba(19,122,98,.42); }
+    .person-card.chunjie:hover { border-color: rgba(164,95,0,.42); }
+    .person-card.lihan:hover { border-color: rgba(36,91,215,.42); }
+    .person-top { position: relative; z-index: 1; }
+    .avatar { width: 62px; height: 62px; display: grid; place-items: center; border-radius: 19px; color: #fff; background: var(--navy); font-size: 26px; font-weight: 900; }
+    .mingru .avatar { background: var(--green); }
+    .chunjie .avatar { background: var(--amber); }
+    .lihan .avatar { background: var(--blue); }
+    .person-card h2 { margin: 26px 0 4px; font-size: clamp(28px, 3vw, 42px); line-height: 1.1; }
+    .person-role { color: var(--muted); font-size: 15px; font-weight: 700; }
+    .person-summary { margin: 16px 0 0; color: #475467; }
+    .person-bottom { position: relative; z-index: 1; }
+    .progress-line { height: 7px; overflow: hidden; border-radius: 999px; background: #e9edf4; }
+    .progress-fill { width: 0%; height: 100%; border-radius: inherit; background: var(--blue); transition: width .25s ease; }
+    .mingru .progress-fill { background: var(--green); }
+    .chunjie .progress-fill { background: var(--amber); }
+    .progress-meta { margin-top: 9px; display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; font-weight: 700; }
+    .open-label { margin-top: 20px; display: flex; align-items: center; justify-content: space-between; color: var(--blue); font-weight: 850; }
+    .mingru .open-label { color: var(--green); }
+    .chunjie .open-label { color: var(--amber); }
+    .open-label i { font-style: normal; font-size: 22px; }
+    .landing-foot { color: var(--muted); text-align: center; font-size: 12px; }
+
+    .editing [data-edit] { outline: 2px dashed rgba(36,91,215,.35); outline-offset: 3px; border-radius: 4px; cursor: text; }
+    .editing [data-edit]:focus { outline: 3px solid rgba(36,91,215,.45); background: rgba(234,240,255,.66); }
+
+    .manual-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      width: 100%;
+      min-height: 100dvh;
+      overflow-y: auto;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    .manual-overlay.is-open { display: block; }
+    .manual-shell { width: 100%; min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; }
+    .manual-header {
+      min-height: 82px;
+      padding: 13px clamp(16px, 3vw, 40px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.94);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+    .manual-person { display: flex; align-items: center; gap: 13px; min-width: 0; }
+    .manual-person .avatar { width: 48px; height: 48px; border-radius: 15px; font-size: 20px; flex: 0 0 auto; }
+    .manual-person h2 { margin: 0; font-size: clamp(20px, 2vw, 28px); line-height: 1.2; }
+    .manual-person p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+    .manual-actions { display: flex; align-items: center; gap: 8px; }
+
+    .manual-layout { min-height: 0; display: grid; grid-template-columns: minmax(240px, 21vw) minmax(0, 1fr); }
+    .manual-index { padding: 28px 18px; border-right: 1px solid var(--line); background: #fff; }
+    .manual-index-title { margin: 0 10px 13px; color: var(--muted); font-size: 12px; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; }
+    .step-tabs { display: grid; gap: 7px; }
+    .step-tab { width: 100%; padding: 12px 13px; display: grid; grid-template-columns: 28px minmax(0,1fr); align-items: center; gap: 9px; border: 0; border-radius: 11px; color: #475467; background: transparent; text-align: left; font-weight: 700; }
+    .step-tab:hover { background: #f5f7fb; }
+    .step-tab[aria-selected="true"] { color: var(--navy); background: var(--blue-soft); }
+    .mingru-manual .step-tab[aria-selected="true"] { background: var(--green-soft); }
+    .chunjie-manual .step-tab[aria-selected="true"] { background: var(--amber-soft); }
+    .tab-num { width: 27px; height: 27px; display: grid; place-items: center; border-radius: 9px; color: var(--muted); background: #eef1f6; font-size: 12px; font-weight: 900; }
+    .step-tab[aria-selected="true"] .tab-num { color: #fff; background: var(--blue); }
+    .mingru-manual .step-tab[aria-selected="true"] .tab-num { background: var(--green); }
+    .chunjie-manual .step-tab[aria-selected="true"] .tab-num { background: var(--amber); }
+    .manual-index-progress { margin: 24px 10px 0; padding-top: 18px; border-top: 1px solid var(--line); }
+    .manual-index-progress .progress-meta { margin-top: 8px; }
+
+    .manual-content { min-width: 0; padding: clamp(24px, 5vw, 68px); background: radial-gradient(circle at 90% 10%, rgba(36,91,215,.06), transparent 26rem), var(--paper); }
+    .manual-step { display: none; max-width: 1100px; margin: 0 auto; }
+    .manual-step.is-active { display: block; animation: rise .18s ease-out; }
+    @keyframes rise { from { opacity: .3; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    .step-kicker { margin: 0 0 10px; color: var(--blue); font-size: 13px; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; }
+    .mingru-manual .step-kicker { color: var(--green); }
+    .chunjie-manual .step-kicker { color: var(--amber); }
+    .manual-step h3 { margin: 0; font-size: clamp(30px, 5vw, 58px); line-height: 1.07; letter-spacing: -.045em; }
+    .step-lead { max-width: 820px; margin: 18px 0 0; color: var(--muted); font-size: clamp(16px, 1.7vw, 20px); }
+    .manual-grid { margin-top: 32px; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(250px, .65fr); gap: 20px; align-items: start; }
+    .manual-block { padding: clamp(20px, 3vw, 30px); border: 1px solid var(--line); border-radius: 18px; background: #fff; box-shadow: 0 12px 34px rgba(17,35,77,.05); }
+    .manual-block h4 { margin: 0 0 15px; font-size: 17px; }
+    .manual-block p { margin: 0; color: #475467; }
+    .manual-block + .manual-block { margin-top: 16px; }
+    .checklist { display: grid; gap: 10px; }
+    .check-row { display: grid; grid-template-columns: 23px minmax(0,1fr); gap: 11px; align-items: start; padding: 12px 13px; border: 1px solid var(--line); border-radius: 12px; color: #344054; background: #fbfcfe; }
+    .check-row:hover { border-color: #bdc8da; }
+    .check-row input { width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--blue); }
+    .mingru-manual .check-row input { accent-color: var(--green); }
+    .chunjie-manual .check-row input { accent-color: var(--amber); }
+    .check-row:has(input:checked) { color: var(--muted); background: #f3f5f8; }
+    .check-row:has(input:checked) span { text-decoration: line-through; text-decoration-thickness: 1px; }
+    .numbered { margin: 0; padding-left: 1.25rem; color: #344054; }
+    .numbered li + li { margin-top: 12px; }
+    .info-list { margin: 0; padding-left: 1.15rem; color: #475467; }
+    .info-list li + li { margin-top: 9px; }
+    .note { padding: 15px 16px; border-left: 4px solid var(--blue); border-radius: 0 12px 12px 0; background: var(--blue-soft); color: #344054; }
+    .mingru-manual .note { border-color: var(--green); background: var(--green-soft); }
+    .chunjie-manual .note { border-color: var(--amber); background: var(--amber-soft); }
+    .warning { border-color: var(--red); background: var(--red-soft); }
+    .handoff { display: grid; gap: 12px; }
+    .handoff-row { padding: 14px 15px; border-radius: 12px; background: #f6f8fc; }
+    .handoff-row strong { display: block; margin-bottom: 3px; color: var(--navy); }
+    .handoff-row span { color: var(--muted); font-size: 14px; }
+    .source-strip { margin-top: 18px; padding: 12px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; border: 1px solid #f2d58f; border-radius: 12px; background: #fff9e9; color: #684f10; font-size: 13px; }
+    .source-strip a { color: #8a5a00; font-weight: 850; }
+    .screenshot-card { overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: #fff; box-shadow: 0 12px 34px rgba(17,35,77,.06); }
+    .screenshot-button { width: 100%; padding: 0; display: block; border: 0; background: #eef1f6; cursor: zoom-in; }
+    .guide-image { width: 100%; max-height: 520px; display: block; object-fit: contain; background: #eef1f6; }
+    .screenshot-caption { padding: 12px 14px 14px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .screenshot-caption strong { display: block; margin-bottom: 3px; color: var(--navy); font-size: 14px; }
+    .field-table { width: 100%; border-collapse: collapse; color: #344054; font-size: 14px; }
+    .field-table th, .field-table td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .field-table th { width: 34%; color: var(--navy); }
+    .field-table tr:last-child th, .field-table tr:last-child td { border-bottom: 0; }
+    .image-lightbox { position: fixed; inset: 0; z-index: 100; display: none; place-items: center; padding: 24px; background: rgba(4,10,24,.9); }
+    .image-lightbox.is-open { display: grid; }
+    .image-lightbox img { max-width: min(1500px, 95vw); max-height: 88vh; border-radius: 10px; background: #fff; box-shadow: 0 24px 80px rgba(0,0,0,.45); }
+    .lightbox-close { position: fixed; top: 18px; right: 22px; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.3); border-radius: 50%; color: #fff; background: rgba(0,0,0,.35); font-size: 25px; cursor: pointer; }
+
+    .manual-footer { min-height: 72px; padding: 12px clamp(16px, 3vw, 40px); display: flex; align-items: center; justify-content: space-between; gap: 14px; border-top: 1px solid var(--line); background: rgba(255,255,255,.96); position: sticky; bottom: 0; z-index: 5; }
+    .manual-position { color: var(--muted); font-size: 13px; font-weight: 750; }
+    .footer-actions { display: flex; gap: 8px; }
+    #importFile { display: none; }
+
+    @media (max-width: 1020px) {
+      .baseline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .shared-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .people-grid { grid-template-columns: 1fr; }
+      .person-card { min-height: 330px; }
+      .manual-layout { grid-template-columns: 1fr; }
+      .manual-index { position: sticky; top: 82px; z-index: 4; overflow-x: auto; padding: 10px 14px; border-right: 0; border-bottom: 1px solid var(--line); }
+      .manual-index-title, .manual-index-progress { display: none; }
+      .step-tabs { display: flex; width: max-content; gap: 7px; }
+      .step-tab { width: auto; min-width: 160px; }
+      .manual-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .topbar { position: static; align-items: flex-start; flex-direction: column; }
+      .toolbar { justify-content: flex-start; }
+      .toolbar .btn { font-size: 12px; padding: 7px 9px; }
+      .landing { min-height: auto; }
+      .hero { align-items: flex-start; flex-direction: column; }
+      .baseline { grid-template-columns: 1fr; }
+      .shared-guide-head { align-items: flex-start; flex-direction: column; }
+      .shared-steps { grid-template-columns: 1fr; }
+      .manual-header { align-items: flex-start; }
+      .manual-actions .btn:not(.close-manual) { display: none; }
+      .manual-content { padding: 28px 16px 36px; }
+      .guide-image { max-height: 430px; }
+      .manual-footer { align-items: stretch; flex-direction: column; }
+      .footer-actions { display: grid; grid-template-columns: 1fr 1fr; }
+      .footer-actions .btn { width: 100%; }
+    }
+
+    @media print {
+      .topbar, .manual-index, .manual-footer, .manual-actions { display: none !important; }
+      .landing { display: none; }
+      .manual-overlay.is-open { position: static; display: block; }
+      .manual-layout { display: block; }
+      .manual-content { padding: 0; background: #fff; }
+      .manual-step { display: block !important; max-width: none; break-after: page; }
+      .manual-block { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">SOP</div>
+        <div>
+          <p class="brand-title">Facebook 三人岗位操作手册</p>
+          <div id="saveState" class="save-state" aria-live="polite">正在读取本地进度…</div>
+        </div>
+      </div>
+      <div class="toolbar" aria-label="编辑与保存工具">
+        <button id="editBtn" class="btn btn-primary" type="button">编辑内容</button>
+        <button id="saveBtn" class="btn" type="button">保存本地</button>
+        <button id="exportBtn" class="btn" type="button">导出备份</button>
+        <button id="importBtn" class="btn" type="button">导入备份</button>
+        <button id="exportHtmlBtn" class="btn" type="button">导出当前 HTML</button>
+        <button id="resetBtn" class="btn btn-danger" type="button">恢复初始版</button>
+        <input id="importFile" type="file" accept="application/json,.json" aria-label="选择 SOP 备份文件">
+      </div>
+    </header>
+
+    <main id="workspace" class="landing">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow" data-edit>Facebook Paid Media · Team Manual</p>
+          <h1 data-edit>选择人员，进入操作手册</h1>
+          <p data-edit>每个人只按自己的步骤执行、勾选和交接。页面会自动保存当前进度，避免开户、发内容和投流过程中漏项或串户。</p>
+        </div>
+        <div class="hero-stamp" data-edit>内部执行版 · 本地可编辑</div>
+      </section>
+
+      <section class="baseline" aria-label="统一执行规则">
+        <div class="baseline-item"><strong data-edit>统一权限</strong><span data-edit>三人均拥有主页＋BM＋广告账户＋财务全部权限</span></div>
+        <div class="baseline-item"><strong data-edit>真实身份</strong><span data-edit>三人分别使用自己的真实个人号，不共享密码</span></div>
+        <div class="baseline-item"><strong data-edit>首次开户</strong><span data-edit>第一次只申请 1 个账户，开通后 30 天内安排使用</span></div>
+        <div class="baseline-item"><strong data-edit>合同到期</strong><span data-edit>BM、主页和广告账户完成验收后交付给工厂</span></div>
+      </section>
+
+      <section class="shared-guide" aria-labelledby="shared2faTitle">
+        <div class="shared-guide-head">
+          <div>
+            <p class="shared-guide-kicker" data-edit>Shared SOP · 三人通用</p>
+            <h2 id="shared2faTitle" data-edit>Facebook 登录验证码流程</h2>
+            <p class="shared-guide-summary" data-edit>明如、纯姐、李瀚登录各自负责的 Facebook 账号时，都按下面四步取得并填写双重验证码。</p>
+          </div>
+          <div class="shared-guide-badge" data-edit>首页可见 · 账号密钥须保密</div>
+        </div>
+        <div class="shared-risk" data-edit><strong>安全要求：</strong>2FA 密钥等同账号主钥。优先使用公司批准的验证器或密码管理器；只有负责人确认 fblaohaos-2fa.com 已通过安全审核时才可使用。禁止把密钥、验证码、密码或 Cookie 保存到公开网页、聊天群或截图中。</div>
+        <div class="shared-steps">
+          <article class="shared-step">
+            <div class="shared-step-num" aria-hidden="true">1</div>
+            <h3 data-edit>取得正确账号的 2FA 密钥</h3>
+            <p data-edit>打开对应工厂、对应用途的 AdsPower 环境，核对账号后复制“2FA 密钥”。不要复制相邻账号的数据。</p>
+            <div class="screenshot-card"><button class="screenshot-button" type="button" data-zoom-image="assets/shared-2fa/01-copy-2fa-key-example.svg"><img class="guide-image" src="assets/shared-2fa/01-copy-2fa-key-example.svg" alt="AdsPower 中 2FA 密钥字段位置"></button><div class="screenshot-caption"><strong>图 1｜复制 2FA 密钥</strong>红框内为密钥字段；图中使用无遮挡的虚拟示例值。</div></div>
+          </article>
+          <article class="shared-step">
+            <div class="shared-step-num" aria-hidden="true">2</div>
+            <h3 data-edit>生成当前六位验证码</h3>
+            <p data-edit>把密钥放入公司批准的验证器。若负责人已批准指定网站，则打开 fblaohaos-2fa.com，粘贴密钥并点击“获取”，在倒计时结束前复制六位验证码。</p>
+            <div class="screenshot-card"><button class="screenshot-button" type="button" data-zoom-image="assets/shared-2fa/02-generate-code-example.svg"><img class="guide-image" src="assets/shared-2fa/02-generate-code-example.svg" alt="双重验证码生成器的密钥和六位验证码位置"></button><div class="screenshot-caption"><strong>图 2｜获取六位验证码</strong>验证码会随倒计时更新；图中密钥和验证码均完整显示为虚拟示例值。</div></div>
+          </article>
+          <article class="shared-step">
+            <div class="shared-step-num" aria-hidden="true">3</div>
+            <h3 data-edit>输入验证码并继续</h3>
+            <p data-edit>回到 Facebook，在 Code 输入框填写当前六位验证码，然后点击 Continue。若提示失效，等待生成新码后重新输入。</p>
+            <div class="screenshot-card"><button class="screenshot-button" type="button" data-zoom-image="assets/shared-2fa/03-facebook-code-example.svg"><img class="guide-image" src="assets/shared-2fa/03-facebook-code-example.svg" alt="Facebook 双重验证 Code 输入框和 Continue 按钮"></button><div class="screenshot-caption"><strong>图 3｜提交验证码</strong>确认是当前账号后再点击 Continue；图中账号名和验证码均为无遮挡的虚拟示例值。</div></div>
+          </article>
+          <article class="shared-step">
+            <div class="shared-step-num" aria-hidden="true">4</div>
+            <h3 data-edit>按设备类型完成登录</h3>
+            <p data-edit>仅当这是专属、受控的 AdsPower 环境且公司允许时，点击 Trust this device；共享或临时设备应选择 Always confirm it’s me。</p>
+            <div class="screenshot-card"><button class="screenshot-button" type="button" data-zoom-image="assets/shared-2fa/04-trust-device.png"><img class="guide-image" src="assets/shared-2fa/04-trust-device.png" alt="Facebook Trust this device 与 Always confirm it’s me 选择页面"></button><div class="screenshot-caption"><strong>图 4｜选择是否信任设备</strong>专属受控环境可按公司规定信任；共享设备不要跳过后续验证。</div></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="people-grid" aria-label="选择岗位人员">
+        <article class="person-card mingru" tabindex="0" role="button" data-open-manual="mingruManual" aria-label="打开明如操作手册">
+          <div class="person-top">
+            <div class="avatar" aria-hidden="true">明</div>
+            <h2 data-edit>明如</h2>
+            <div class="person-role" data-edit>公共主页初始化 · IP 代理提取 · AdsPower 环境搭建</div>
+            <p class="person-summary" data-edit>先完成工厂公共主页及首条内容发布，再匹配 IPdodo 代理资料，在 AdsPower 分别创建投流账号和财务账号环境。</p>
+          </div>
+          <div class="person-bottom">
+            <div class="progress-line"><div class="progress-fill" data-card-progress="mingruManual"></div></div>
+            <div class="progress-meta"><span data-progress-text="mingruManual">0 / 0 已完成</span><span>自动保存</span></div>
+            <div class="open-label"><span>打开明如操作手册</span><i aria-hidden="true">→</i></div>
+          </div>
+        </article>
+
+        <article class="person-card chunjie" tabindex="0" role="button" data-open-manual="chunjieManual" aria-label="打开纯姐操作手册">
+          <div class="person-top">
+            <div class="avatar" aria-hidden="true">纯</div>
+            <h2 data-edit>纯姐</h2>
+            <div class="person-role" data-edit>鲁班开户 · 权限配置 · 记数记账</div>
+            <p class="person-summary" data-edit>准备开户资料、注册鲁班、提交首个广告账户、跟进审核、配置三人全部权限，并负责账户使用提醒和合同到期资产交付。</p>
+          </div>
+          <div class="person-bottom">
+            <div class="progress-line"><div class="progress-fill" data-card-progress="chunjieManual"></div></div>
+            <div class="progress-meta"><span data-progress-text="chunjieManual">0 / 0 已完成</span><span>自动保存</span></div>
+            <div class="open-label"><span>打开纯姐操作手册</span><i aria-hidden="true">→</i></div>
+          </div>
+        </article>
+
+        <article class="person-card lihan" tabindex="0" role="button" data-open-manual="lihanManual" aria-label="打开李瀚操作手册">
+          <div class="person-top">
+            <div class="avatar" aria-hidden="true">李</div>
+            <h2 data-edit>李瀚</h2>
+            <div class="person-role" data-edit>投流检查 · 广告上线 · 数据反馈</div>
+            <p class="person-summary" data-edit>接受广告账户权限，核对正确工厂资产，按照已批准的预算和素材上线投流，反馈消耗与素材表现，并在合同到期前完成停投和数据交付。</p>
+          </div>
+          <div class="person-bottom">
+            <div class="progress-line"><div class="progress-fill" data-card-progress="lihanManual"></div></div>
+            <div class="progress-meta"><span data-progress-text="lihanManual">0 / 0 已完成</span><span>自动保存</span></div>
+            <div class="open-label"><span>打开李瀚操作手册</span><i aria-hidden="true">→</i></div>
+          </div>
+        </article>
+      </section>
+
+      <div class="landing-foot">点击人员卡片进入全屏 SOP；每完成一项即可勾选，进度保存在当前浏览器。</div>
+
+      <section id="mingruManual" class="manual-overlay mingru-manual" aria-hidden="true">
+        <div class="manual-shell">
+          <header class="manual-header">
+            <div class="manual-person">
+              <div class="avatar" aria-hidden="true">明</div>
+              <div><h2 data-edit>明如操作手册</h2><p data-edit>公共主页初始化、IPdodo 代理提取与 AdsPower 双账号环境搭建</p></div>
+            </div>
+            <div class="manual-actions">
+              <button class="btn btn-small" type="button" data-print-manual>打印手册</button>
+              <button class="btn btn-small" type="button" data-reset-progress>清空进度</button>
+              <button class="btn btn-small btn-primary close-manual" type="button" data-close-manual>返回人员首页</button>
+            </div>
+          </header>
+
+          <div class="manual-layout">
+            <aside class="manual-index" aria-label="明如 SOP 步骤">
+              <p class="manual-index-title">操作目录</p>
+              <div class="step-tabs">
+                <button class="step-tab" type="button" data-step-target="mingru-0" aria-selected="true"><span class="tab-num">1</span><span>主页发布首条内容</span></button>
+                <button class="step-tab" type="button" data-step-target="mingru-1" aria-selected="false"><span class="tab-num">2</span><span>提取工厂代理</span></button>
+                <button class="step-tab" type="button" data-step-target="mingru-2" aria-selected="false"><span class="tab-num">3</span><span>新建浏览器</span></button>
+                <button class="step-tab" type="button" data-step-target="mingru-3" aria-selected="false"><span class="tab-num">4</span><span>填写名称与分组</span></button>
+                <button class="step-tab" type="button" data-step-target="mingru-4" aria-selected="false"><span class="tab-num">5</span><span>配置代理信息</span></button>
+                <button class="step-tab" type="button" data-step-target="mingru-5" aria-selected="false"><span class="tab-num">6</span><span>填写账号信息</span></button>
+                <button class="step-tab" type="button" data-step-target="mingru-6" aria-selected="false"><span class="tab-num">7</span><span>创建并验收双账号</span></button>
+              </div>
+              <div class="manual-index-progress">
+                <div class="progress-line"><div class="progress-fill" data-manual-progress></div></div>
+                <div class="progress-meta"><span data-manual-progress-text>0 / 0 已完成</span><span>明如</span></div>
+              </div>
+            </aside>
+
+            <div class="manual-content">
+              <article id="mingru-0" class="manual-step is-active">
+                <p class="step-kicker">Step 01 · Page Ready</p>
+                <h3 data-edit>新建工厂公共主页并发布首条内容</h3>
+                <p class="step-lead" data-edit>按公司当前执行口径：新建公共主页后，先发布至少一条内容，再邀请纯姐的开户个人账号和两个购买的个人账号进入该主页。</p>
+                <div class="manual-grid">
+                  <div class="manual-block">
+                    <h4>操作顺序</h4>
+                    <div class="checklist">
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>使用工厂确认的名称、头像/Logo、简介和联系方式新建公共主页。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>进入主页后再次核对主页名称和头像，确认没有进入其他工厂主页。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>准备一条可公开的基础内容，例如工厂介绍、产品图片或已确认的视频；不要发布空白、违规或与工厂无关的内容。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>以该工厂公共主页身份发布内容，确认内容显示在主页动态中。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>打开已发布内容复核画面和文案，并保存主页链接及首条内容链接。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>进入主页的人员或权限设置，邀请纯姐用于开户的 Facebook 个人账号，并给到主页全部权限。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>继续邀请为该工厂购买的两个 Facebook 个人账号，并给到主页全部权限；邀请发送后先保留待接受状态。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>两个购买账号分别在 AdsPower 完成环境创建和登录后，再使用各自账号接受主页邀请。</span></label>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="manual-block"><h4>完成标准</h4><div class="note" data-edit>公共主页已经创建，主页动态中至少能看到一条正常公开的内容；纯姐的开户个人账号已进入主页，两个购买账号已收到邀请，并在完成 AdsPower 登录后接受邀请。</div></div>
+                    <div class="manual-block"><h4>人员邀请</h4><div class="handoff"><div class="handoff-row"><strong data-edit>纯姐开户个人账号</strong><span data-edit>主页创建并发布内容后立即邀请，授予主页全部权限</span></div><div class="handoff-row"><strong data-edit>两个购买账号</strong><span data-edit>先发送主页邀请；分别完成 AdsPower 登录后，再登录账号接受邀请</span></div></div></div>
+                    <div class="manual-block"><h4>不能继续的情况</h4><div class="note warning" data-edit>主页仍为空白、内容发布失败或主页身份不正确时，先处理完成，不提交开户。</div></div>
+                  </div>
+                </div>
+              </article>
+
+              <article id="mingru-1" class="manual-step">
+                <p class="step-kicker">Step 02 · IPdodo Proxy</p>
+                <h3 data-edit>在 IPdodo 找到工厂并复制代理资料</h3>
+                <p class="step-lead" data-edit>进入 IPdodo“提取/管理 IP”页面，先按备注定位正确工厂，再从同一行复制代理协议、代理地址与端口、代理账号和代理密码。</p>
+                <div class="manual-grid">
+                  <div class="manual-block">
+                    <h4>操作顺序</h4>
+                    <div class="checklist">
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>登录 IPdodo：account.ipdodo.com/user-center/ip-manage/static-home。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>进入“静态住宅 → 提取/管理 IP”，在备注列找到当前工厂；示例为“嘉龙达”。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>确认所选 IP 状态为“使用中”，并查看该行支持的代理协议。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>从同一行复制“代理地址：代理端口”“代理账号”“代理密码”，不要串到相邻工厂。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>只把代理资料粘贴到对应 AdsPower 环境，不在群聊、公开文档或网页正文中明文留存。</span></label>
+                    </div>
+                    <div class="note" data-edit>本步骤产出：当前工厂的一组代理协议与三项登录资料，供后续 AdsPower 配置使用。</div>
+                  </div>
+                  <div>
+                    <div class="screenshot-card"><button class="screenshot-button" type="button" data-zoom-image="assets/mingru-sop/01-ipdodo-factory-row-example.svg"><img class="guide-image" src="assets/mingru-sop/01-ipdodo-factory-row-example.svg" alt="IPdodo 表格中按备注确认嘉龙达工厂"></button><div class="screenshot-caption"><strong>图 1｜先看备注定位工厂</strong>先确认“嘉龙达”所在行，再读取这一行的代理资料；图中使用无遮挡的虚拟示例值。</div></div>
+                    <div class="screenshot-card" style="margin-top:16px"><button class="screenshot-button" type="button" data-zoom-image="assets/mingru-sop/02-ipdodo-proxy-fields-example.svg"><img class="guide-image" src="assets/mingru-sop/02-ipdodo-proxy-fields-example.svg" alt="IPdodo 中代理协议地址端口账号密码字段"></button><div class="screenshot-caption"><strong>图 2｜复制四类信息</strong>依次看协议、代理地址与端口、代理账号、代理密码；图中使用无遮挡的虚拟示例值。</div></div>
+                  </div>
+                </div>
+              </article>
+
+              <article id="mingru-2" class="manual-step">
+                <p class="step-kicker">Step 03 · New Browser</p>
+                <h3 data-edit>在 AdsPower 新建浏览器环境</h3>
+                <p class="step-lead" data-edit>打开 AdsPower 桌面端，从环境管理页面进入新建浏览器；一个环境只绑定一个明确用途的 Facebook 账号。</p>
+                <div class="manual-grid">
+                  <div class="manual-block">
+                    <h4>开始创建</h4>
+                    <div class="checklist">
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>登录 AdsPower 桌面端，确认当前进入的是公司实际使用的工作空间。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>在左侧“环境管理”页面点击“新建浏览器”。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>不要复制其他工厂的已有环境后直接使用，避免遗留旧代理、Cookie 或账号资料。</span></label>
+                    </div>
+                    <div class="note" data-edit>看到“新建浏览器环境”表单后，本步骤完成。</div>
+                  </div>
+                  <div class="screenshot-card"><button class="screenshot-button" type="button" data-zoom-image="assets/mingru-sop/03-adspower-new-browser.png"><img class="guide-image" src="assets/mingru-sop/03-adspower-new-browser.png" alt="AdsPower 左侧新建浏览器按钮"></button><div class="screenshot-caption"><strong>图 3｜新建浏览器入口</strong>点击左上角蓝色“新建浏览器”按钮。</div></div>
+                </div>
+              </article>
+
+              <article id="mingru-3" class="manual-step">
+                <p class="step-kicker">Step 04 · Name & Group</p>
+                <h3 data-edit>填写环境名称并放入正确分组</h3>
+                <p class="step-lead" data-edit>名称要让人一眼看出工厂和用途；投流账号与财务账号必须分开放入对应分组。</p>
+                <div class="manual-grid">
+                  <div class="manual-block">
+                    <h4>命名与分组规则</h4>
+                    <div class="checklist">
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>名称填写“工厂简称＋用途”，例如“嘉龙达-投流”或“嘉龙达-财务”。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>投流账号选择“投流操作”分组。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>财务/记账账号选择“财务操作”分组。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>检查名称和分组一致，不能出现“投流名称放进财务分组”或反向放错。</span></label>
+                    </div>
+                    <div class="note" data-edit>同一工厂最终要建立两个环境，因此两个名称必须能清楚区分用途。</div>
+                  </div>
+                  <div class="screenshot-card"><button class="screenshot-button" type="button" data-zoom-image="assets/mingru-sop/04-adspower-name-group.png"><img class="guide-image" src="assets/mingru-sop/04-adspower-name-group.png" alt="AdsPower 环境名称和投流财务分组选择"></button><div class="screenshot-caption"><strong>图 4｜名称与分组</strong>上方填工厂名称；下拉框中按账号用途选择“投流操作”或“财务操作”。</div></div>
+                </div>
+              </article>
+
+              <article id="mingru-4" class="manual-step">
+                <p class="step-kicker">Step 05 · Proxy Setup</p>
+                <h3 data-edit>匹配协议并填写代理信息</h3>
+                <p class="step-lead" data-edit>代理类型必须与 IPdodo 当前工厂所在行支持的协议一致，然后把刚复制的地址、端口、账号和密码分别填入对应字段。</p>
+                <div class="manual-grid">
+                  <div class="manual-block">
+                    <h4>代理配置顺序</h4>
+                    <div class="checklist">
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>代理方式选择“自定义”。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>对照 IPdodo 的“协议”列，在 AdsPower 选择相同代理类型，例如 Socks5、HTTPS 或 HTTP。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>把“代理地址：代理端口”拆开填写到“主机”和“端口”。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>将代理账号和代理密码分别填入对应输入框。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>点击“检查代理”，确认连接成功且 IP 地区符合当前工厂所用 IP。</span></label>
+                    </div>
+                    <div class="note warning" data-edit>检查失败时先核对协议和四项代理资料，不要拿其他工厂的 IP 临时替换。</div>
+                  </div>
+                  <div>
+                    <div class="screenshot-card"><button class="screenshot-button" type="button" data-zoom-image="assets/mingru-sop/05-adspower-protocol.png"><img class="guide-image" src="assets/mingru-sop/05-adspower-protocol.png" alt="AdsPower 代理类型下拉选项"></button><div class="screenshot-caption"><strong>图 5｜先选一致的协议</strong>以 IPdodo 支持的协议为准，不凭习惯随意选择。</div></div>
+                    <div class="screenshot-card" style="margin-top:16px"><button class="screenshot-button" type="button" data-zoom-image="assets/mingru-sop/06-adspower-proxy-fill-example.svg"><img class="guide-image" src="assets/mingru-sop/06-adspower-proxy-fill-example.svg" alt="AdsPower 主机端口代理账号代理密码填写示例"></button><div class="screenshot-caption"><strong>图 6｜填写代理资料</strong>图中不再遮挡各字段，使用虚拟示例值演示填写位置；实际操作时替换为当前工厂对应的 IPdodo 资料。</div></div>
+                  </div>
+                </div>
+              </article>
+
+              <article id="mingru-5" class="manual-step">
+                <p class="step-kicker">Step 06 · Account Setup</p>
+                <h3 data-edit>选择 other 并填写 Facebook 账号信息</h3>
+                <p class="step-lead" data-edit>在账号平台区域添加账号，平台选择 other，网址填写 mbasic.facebook.com，再录入当前环境对应的账号、密码和密钥。</p>
+                <div class="manual-grid">
+                  <div class="manual-block">
+                    <h4>账号填写顺序</h4>
+                    <div class="checklist">
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>在“账号平台”中点击“添加账号”。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>平台选择“other”。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>网址填写“mbasic.facebook.com”。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>填写购买账号对应的 Facebook 登录账号、登录密码和双重验证密钥。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>再次核对当前是投流账号还是财务账号，不能把两套账号资料填反。</span></label>
+                    </div>
+                    <div class="note" data-edit>如果 Facebook 官方页面要求安全验证，按页面提示正常完成；不要把密码、密钥或 Cookie 发到公开页面。</div>
+                  </div>
+                  <div class="screenshot-card"><button class="screenshot-button" type="button" data-zoom-image="assets/mingru-sop/07-adspower-account-fill-example.svg"><img class="guide-image" src="assets/mingru-sop/07-adspower-account-fill-example.svg" alt="AdsPower other 平台网址账号密码密钥填写位置"></button><div class="screenshot-caption"><strong>图 7｜平台与账号信息</strong>选择 other，网址填 mbasic.facebook.com；下方账号、密码和密钥均以无遮挡的虚拟示例值展示。</div></div>
+                </div>
+              </article>
+
+              <article id="mingru-6" class="manual-step">
+                <p class="step-kicker">Step 07 · Create & Verify</p>
+                <h3 data-edit>点击确定，并为每家工厂建好两个账号环境</h3>
+                <p class="step-lead" data-edit>完成全部字段复核后点击“确定”。同一家工厂要分别创建投流账号环境和财务账号环境，两套环境独立命名、独立分组、分别核对账号资料。</p>
+                <div class="manual-grid">
+                  <div class="manual-block">
+                    <h4>最终验收清单</h4>
+                    <div class="checklist">
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>提交前复核：工厂名称、用途分组、代理协议、主机端口、代理账号和代理密码全部对应。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>复核平台为 other，网址为 mbasic.facebook.com，账号、密码和密钥属于当前用途账号。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>点击“确定”，回到环境列表后确认新环境已经出现。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>按相同步骤再建立另一用途环境，最终同时存在“工厂-投流”和“工厂-财务”两个环境。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>分别打开两个环境，确认代理可用、进入的是正确账号，且没有串到其他工厂。</span></label>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="manual-block"><h4>完成标准</h4><div class="handoff"><div class="handoff-row"><strong data-edit>投流环境</strong><span data-edit>位于投流操作分组，账号与代理检查通过</span></div><div class="handoff-row"><strong data-edit>财务环境</strong><span data-edit>位于财务操作分组，账号与代理检查通过</span></div></div></div>
+                    <div class="manual-block"><h4>发现填错时</h4><div class="note warning" data-edit>不要继续登录或交给下一位使用。立即返回编辑环境，按 IPdodo 原记录和账号资料逐项纠正后重新检查。</div></div>
+                  </div>
+                </div>
+              </article>
+
+            </div>
+          </div>
+
+          <footer class="manual-footer">
+            <div class="manual-position" data-position-text>第 1 / 7 步</div>
+            <div class="footer-actions"><button class="btn" type="button" data-prev-step>← 上一步</button><button class="btn btn-primary" type="button" data-next-step>下一步 →</button></div>
+          </footer>
+        </div>
+      </section>
+
+      <section id="chunjieManual" class="manual-overlay chunjie-manual" aria-hidden="true">
+        <div class="manual-shell">
+          <header class="manual-header">
+            <div class="manual-person">
+              <div class="avatar" aria-hidden="true">纯</div>
+              <div><h2 data-edit>纯姐操作手册</h2><p data-edit>鲁班 Facebook 开户、跟审、分权、启用与交付</p></div>
+            </div>
+            <div class="manual-actions">
+              <button class="btn btn-small" type="button" data-print-manual>打印手册</button>
+              <button class="btn btn-small" type="button" data-reset-progress>清空进度</button>
+              <button class="btn btn-small btn-primary close-manual" type="button" data-close-manual>返回人员首页</button>
+            </div>
+          </header>
+
+          <div class="manual-layout">
+            <aside class="manual-index" aria-label="纯姐 SOP 步骤">
+              <p class="manual-index-title">开户操作目录</p>
+              <div class="step-tabs">
+                <button class="step-tab" type="button" data-step-target="chunjie-1" aria-selected="true"><span class="tab-num">1</span><span>新增 FB 授权</span></button>
+                <button class="step-tab" type="button" data-step-target="chunjie-2" aria-selected="false"><span class="tab-num">2</span><span>确认 FB 授权</span></button>
+                <button class="step-tab" type="button" data-step-target="chunjie-3" aria-selected="false"><span class="tab-num">3</span><span>发起开户</span></button>
+                <button class="step-tab" type="button" data-step-target="chunjie-4" aria-selected="false"><span class="tab-num">4</span><span>填写公司信息</span></button>
+                <button class="step-tab" type="button" data-step-target="chunjie-5" aria-selected="false"><span class="tab-num">5</span><span>设置 BM 与账户</span></button>
+                <button class="step-tab" type="button" data-step-target="chunjie-6" aria-selected="false"><span class="tab-num">6</span><span>设置域名与主页</span></button>
+                <button class="step-tab" type="button" data-step-target="chunjie-7" aria-selected="false"><span class="tab-num">7</span><span>提交前复核</span></button>
+                <button class="step-tab" type="button" data-step-target="chunjie-8" aria-selected="false"><span class="tab-num">8</span><span>验证并提交</span></button>
+                <button class="step-tab" type="button" data-step-target="chunjie-9" aria-selected="false"><span class="tab-num">9</span><span>保存参考编号</span></button>
+                <button class="step-tab" type="button" data-step-target="chunjie-10" aria-selected="false"><span class="tab-num">10</span><span>发送审核资料</span></button>
+                <button class="step-tab" type="button" data-step-target="chunjie-11" aria-selected="false"><span class="tab-num">11</span><span>查看审核状态</span></button>
+                <button class="step-tab" type="button" data-step-target="chunjie-12" aria-selected="false"><span class="tab-num">12</span><span>下户并分配权限</span></button>
+                <button class="step-tab" type="button" data-step-target="chunjie-13" aria-selected="false"><span class="tab-num">13</span><span>启用、记账与交付</span></button>
+              </div>
+              <div class="manual-index-progress">
+                <div class="progress-line"><div class="progress-fill" data-manual-progress></div></div>
+                <div class="progress-meta"><span data-manual-progress-text>0 / 0 已完成</span><span>纯姐</span></div>
+              </div>
+            </aside>
+
+            <div class="manual-content">
+              <article id="chunjie-1" class="manual-step is-active">
+                <p class="step-kicker">Step 01 · Authorization</p>
+                <h3 data-edit>在鲁班新增 Facebook 授权用户</h3>
+                <p class="step-lead" data-edit>先在同一浏览器登录纯姐用于记数记账的 Facebook 个人号，再从鲁班发起授权。</p>
+                <div class="manual-grid">
+                  <div class="manual-block"><h4>照着做</h4><div class="checklist">
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>确认浏览器当前登录的是本工厂对应的记数记账 Facebook 个人号。</span></label>
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>鲁班左侧进入“授权管理”，切换到“Facebook 授权用户”。</span></label>
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>点击右上角“新增授权用户”，等待跳转到 Facebook。</span></label>
+                  </div></div>
+                  <div class="screenshot-card"><button class="screenshot-button" type="button" data-zoom-image="assets/luban-course/01-to8brhlvc15jjy.png"><img class="guide-image" src="assets/luban-course/01-to8brhlvc15jjy.png" alt="鲁班授权管理中新增 Facebook 授权用户"></button><div class="screenshot-caption"><strong>图 1｜鲁班授权管理</strong>红框位置：授权管理 → 新增授权用户。点击图片可放大。</div></div>
+                </div>
+              </article>
+
+              <article id="chunjie-2" class="manual-step">
+                <p class="step-kicker">Step 02 · Facebook Consent</p>
+                <h3 data-edit>确认个人号并完成 Facebook 授权</h3>
+                <p class="step-lead" data-edit>页面显示的个人号必须与刚才在鲁班发起授权的账号一致；不一致就取消并切回正确账号。</p>
+                <div class="manual-grid">
+                  <div class="manual-block"><h4>两次确认</h4><div class="checklist">
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>在“切换帐户”页核对姓名和头像，确认是记数记账号后点击“继续”。</span></label>
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>阅读 Facebook 显示的权限范围，确认后点击“以本人身份继续”。</span></label>
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>返回鲁班“授权管理”，确认状态显示“已授权”。</span></label>
+                  </div></div>
+                  <div><div class="screenshot-card"><button class="screenshot-button" type="button" data-zoom-image="assets/luban-course/02-b7s51tlvc15w1r.png"><img class="guide-image" src="assets/luban-course/02-b7s51tlvc15w1r.png" alt="Facebook 切换账户并继续"></button><div class="screenshot-caption"><strong>图 2｜核对个人号</strong>先确认头像和姓名，再点“继续”。</div></div><div class="screenshot-card" style="margin-top:16px"><button class="screenshot-button" type="button" data-zoom-image="assets/luban-course/03-bpl60elvc161ay.png"><img class="guide-image" src="assets/luban-course/03-bpl60elvc161ay.png" alt="Facebook 授权许可页面"></button><div class="screenshot-caption"><strong>图 3｜同意授权</strong>阅读权限后继续，不要切换成其他工厂账号。</div></div></div>
+                </div>
+              </article>
+
+              <article id="chunjie-3" class="manual-step">
+                <p class="step-kicker">Step 03 · Start Application</p>
+                <h3 data-edit>发起 Facebook 开户并完成手机验证</h3>
+                <p class="step-lead" data-edit>第一次提交只申请 1 个广告账户。进入 Facebook 开户页后，用能收短信的大陆手机号完成验证。</p>
+                <div class="manual-grid">
+                  <div class="manual-block"><h4>操作顺序</h4><div class="checklist">
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>鲁班左侧“开户管理”进入“开户申请”，在 Facebook 卡片点击“开户申请”。</span></label>
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>点击“前往 Facebook 官网”，再次确认右上角个人号是刚授权的记数记账号。</span></label>
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>输入能接收短信的大陆手机号，点击“创建广告账户”并填写验证码。</span></label>
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>手机号报错时停止当前提交，换用另一有效手机号，不连续反复尝试。</span></label>
+                  </div></div>
+                  <div><div class="screenshot-card"><button class="screenshot-button" type="button" data-zoom-image="assets/luban-course/04-8advthlvc16h4p.png"><img class="guide-image" src="assets/luban-course/04-8advthlvc16h4p.png" alt="鲁班 Facebook 开户申请入口"></button><div class="screenshot-caption"><strong>图 4｜开户申请入口</strong>选择 Facebook 卡片中的“开户申请”。</div></div><div class="screenshot-card" style="margin-top:16px"><button class="screenshot-button" type="button" data-zoom-image="assets/luban-course/05-wvqatdlvc16rr6.png"><img class="guide-image" src="assets/luban-course/05-wvqatdlvc16rr6.png" alt="Meta 广告账户大陆手机号验证"></button><div class="screenshot-caption"><strong>图 5｜手机验证</strong>填入大陆手机号后创建广告账户。</div></div></div>
+                </div>
+              </article>
+
+              <article id="chunjie-4" class="manual-step">
+                <p class="step-kicker">Step 04 · Company Information</p>
+                <h3 data-edit>逐项填写公司与营业执照信息</h3>
+                <p class="step-lead" data-edit>所有公司字段以营业执照为准，推广网站必须与本工厂业务一致。填完先自查，再点“继续”。</p>
+                <div class="manual-grid">
+                  <div class="manual-block"><h4>字段填写口径</h4><table class="field-table"><tbody>
+                    <tr><th>行业类型</th><td data-edit>按网站实际业务选择，如电商选电子商务、游戏选游戏。</td></tr>
+                    <tr><th>执照与代码</th><td data-edit>上传清晰执照；统一社会信用代码逐位照抄。</td></tr>
+                    <tr><th>中英文名称</th><td data-edit>中文名完全照执照；英文名用实际英文公司名或拼音。</td></tr>
+                    <tr><th>公司邮箱</th><td data-edit>填写长期使用邮箱，优先使用稳定的海外邮箱服务。</td></tr>
+                    <tr><th>地址与邮编</th><td data-edit>注册地址照执照“住所”填写，并填该地址邮编。</td></tr>
+                    <tr><th>官方网站</th><td data-edit>填写本次推广 URL/公司网站；游戏可填应用商店链接。</td></tr>
+                    <tr><th>其他证明</th><td data-edit>没有明确要求时留空，不上传无关材料。</td></tr>
+                  </tbody></table></div>
+                  <div class="screenshot-card"><button class="screenshot-button" type="button" data-zoom-image="assets/luban-course/06-t988zrlvc17509.png"><img class="guide-image" src="assets/luban-course/06-t988zrlvc17509.png" alt="Meta 广告开户公司信息表单"></button><div class="screenshot-caption"><strong>图 6｜公司信息表单</strong>全部字段与执照一致，完成后点“继续”。</div></div>
+                </div>
+              </article>
+
+              <article id="chunjie-5" class="manual-step">
+                <p class="step-kicker">Step 05 · BM & Account</p>
+                <h3 data-edit>选择正确 BM，第一次只建 1 个账户</h3>
+                <p class="step-lead" data-edit>BM 必须选本工厂的；广告账户时区是每日结算时区，开通后不能改，选择前先与投流需求核对。</p>
+                <div class="manual-grid">
+                  <div class="manual-block"><h4>设置顺序</h4><div class="checklist">
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>从下拉框选择明如交接的工厂 BM，核对名称和 BM ID。</span></label>
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>第一次申请只填写 1 个广告账户；使用正常后再按当时流程继续申请。</span></label>
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>广告账户名称按“工厂简称＋国家/用途”填写，避免和其他工厂混淆。</span></label>
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>选择结算时区前与李瀚确认；提交后不再更改。</span></label>
+                  </div></div>
+                  <div class="screenshot-card"><button class="screenshot-button" type="button" data-zoom-image="assets/luban-course/07-stqxy2m9wl1008.jpg"><img class="guide-image" src="assets/luban-course/07-stqxy2m9wl1008.jpg" alt="Meta 广告开户 BM 广告账户和时区设置"></button><div class="screenshot-caption"><strong>图 7｜BM、账户和时区</strong>图中 (1)(2) 为 BM 与广告账户设置。</div></div>
+                </div>
+              </article>
+
+              <article id="chunjie-6" class="manual-step">
+                <p class="step-kicker">Step 06 · Domain, Pixel & Page</p>
+                <h3 data-edit>设置域名、Pixel、公共主页和应用信息</h3>
+                <p class="step-lead" data-edit>主页和域名要一次选对。教程提示部分字段开通后不能补改，提交前必须和明如、李瀚共同复核。</p>
+                <div class="manual-grid">
+                  <div class="manual-block"><h4>逐项选择</h4><div class="checklist">
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>电商填写所有准备投放的落地页主域名；游戏填写官网、App Store 或 Google Play 链接。</span></label>
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>Pixel 选择暂不创建，后续由李瀚按投流方案创建和配置。</span></label>
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>选择“使用现有公共主页”，并选明如已建且对全球公开的本工厂主页。</span></label>
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>下拉框没有主页时，先检查当前个人号主页权限和主页公开范围，不新建临时主页顶替。</span></label>
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>电商的 Facebook App ID 留空；游戏/App 业务填匹配的 App ID。</span></label>
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>“广告费是否由经销商负担”选择“否”。</span></label>
+                  </div></div>
+                  <div class="screenshot-card"><button class="screenshot-button" type="button" data-zoom-image="assets/luban-course/07-stqxy2m9wl1008.jpg"><img class="guide-image" src="assets/luban-course/07-stqxy2m9wl1008.jpg" alt="Meta 广告开户域名 Pixel 公共主页和经销商设置"></button><div class="screenshot-caption"><strong>图 7｜域名至经销商设置</strong>图中 (3)–(7) 依次对应域名、Pixel、主页、App ID 和经销商。</div></div>
+                </div>
+              </article>
+
+              <article id="chunjie-7" class="manual-step">
+                <p class="step-kicker">Step 07 · Pre-submit Review</p>
+                <h3 data-edit>先截图给鲁班商务复核，再提交</h3>
+                <p class="step-lead" data-edit>这一步不能跳过。先停在“检查并提交”页，完整截图发给协助审核的鲁班商务，收到确认后才点提交。</p>
+                <div class="manual-grid">
+                  <div class="manual-block"><h4>复核清单</h4><div class="checklist">
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>公司中文名、统一社会信用代码、注册地址与执照逐字一致。</span></label>
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>BM、广告账户数量 1、结算时区、域名和公共主页属于同一工厂。</span></label>
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>页面底部 Facebook 个人号仍是鲁班已授权的记数记账号。</span></label>
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>截取完整复核页发送给鲁班商务，并明确询问“是否可以提交”。</span></label>
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>收到商务书面确认后，才点击“提交”。</span></label>
+                  </div></div>
+                  <div class="screenshot-card"><button class="screenshot-button" type="button" data-zoom-image="assets/luban-course/08-d0a933m9wkzzlm.jpg"><img class="guide-image" src="assets/luban-course/08-d0a933m9wkzzlm.jpg" alt="Meta 广告开户检查并提交页面"></button><div class="screenshot-caption"><strong>图 8｜检查并提交</strong>提交前把这一页完整截图交给鲁班商务复核。</div></div>
+                </div>
+              </article>
+
+              <article id="chunjie-8" class="manual-step">
+                <p class="step-kicker">Step 08 · Verification</p>
+                <h3 data-edit>完成人机验证并确认提交</h3>
+                <p class="step-lead" data-edit>按页面要求完成图片验证。验证图片加载不出来时刷新验证组件，不要连续乱点。</p>
+                <div class="manual-grid">
+                  <div class="manual-block"><h4>操作顺序</h4><div class="checklist">
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>根据题目选择正确图片并点击验证。</span></label>
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>出现绿色勾选后，再点击确认提交。</span></label>
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>等待成功页完整加载，不关闭浏览器、不重复提交。</span></label>
+                  </div></div>
+                  <div class="screenshot-card"><button class="screenshot-button" type="button" data-zoom-image="assets/luban-course/09-f51qp8lvc18ct1.png"><img class="guide-image" src="assets/luban-course/09-f51qp8lvc18ct1.png" alt="Meta 广告开户人机验证"></button><div class="screenshot-caption"><strong>图 9｜安全验证</strong>完成图片验证，看到绿色勾选后确认。</div></div>
+                </div>
+              </article>
+
+              <article id="chunjie-9" class="manual-step">
+                <p class="step-kicker">Step 09 · Reference Number</p>
+                <h3 data-edit>保存成功页、参考编号和个人号信息</h3>
+                <p class="step-lead" data-edit>成功页可能是中文或英文。无论哪一种，都要保存参考编号；英文页还要核对左下角个人号是否与鲁班授权号一致。</p>
+                <div class="manual-grid">
+                  <div class="manual-block"><h4>必须留存</h4><div class="checklist">
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>截图保存完整成功页，抄录“参考编号 / Reference No.”并逐位复核。</span></label>
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>记录营业执照公司名、提交时间、鲁班邮箱和本次申请账户数 1。</span></label>
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>英文成功页核对左下角个人号；不一致时按鲁班要求补加该个人号授权。</span></label>
+                  </div></div>
+                  <div><div class="screenshot-card"><button class="screenshot-button" type="button" data-zoom-image="assets/luban-course/10-wni509lvc18rvd.png"><img class="guide-image" src="assets/luban-course/10-wni509lvc18rvd.png" alt="Meta 广告开户中文成功页参考编号"></button><div class="screenshot-caption"><strong>图 10｜中文成功页</strong>红框处为参考编号。</div></div><div class="screenshot-card" style="margin-top:16px"><button class="screenshot-button" type="button" data-zoom-image="assets/luban-course/11-c0wn5flvc1905g.png"><img class="guide-image" src="assets/luban-course/11-c0wn5flvc1905g.png" alt="Meta 广告开户英文成功页和个人号"></button><div class="screenshot-caption"><strong>图 11｜英文成功页</strong>保存 Reference No.，同时核对左下角个人号。</div></div></div>
+                </div>
+              </article>
+
+              <article id="chunjie-10" class="manual-step">
+                <p class="step-kicker">Step 10 · Send for Review</p>
+                <h3 data-edit>把完整送审资料发给鲁班商务</h3>
+                <p class="step-lead" data-edit>不要只发参考编号。一次性把审核所需信息按固定顺序发出，确认对方已收到。</p>
+                <div class="manual-grid">
+                  <div class="manual-block"><h4>发送内容</h4><div class="checklist">
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>营业执照公司名称＋参考编号＋申请广告账户数量 1。</span></label>
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>唯一结算主体＋预计每周最低消耗。</span></label>
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>鲁班登录邮箱＋推广落地页 URL＋Facebook 公共主页 URL。</span></label>
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>附上提交成功截图，发送后确认鲁班商务已接收并开始审核。</span></label>
+                  </div></div>
+                  <div><div class="manual-block"><h4>可复制消息</h4><div class="note" data-edit>公司名称：___；参考编号：___；申请账户数：1；结算主体：___；预计每周最低消耗：___；鲁班邮箱：___；落地页：___；公共主页：___。请协助审核，谢谢。</div></div></div>
+                </div>
+              </article>
+
+              <article id="chunjie-11" class="manual-step">
+                <p class="step-kicker">Step 11 · Status</p>
+                <h3 data-edit>在“开户记录”查看状态并处理驳回</h3>
+                <p class="step-lead" data-edit>开启鲁班短信通知，同时在开户记录中查看进度；驳回时先读明白原因，再按原主体补件。</p>
+                <div class="manual-grid">
+                  <div class="manual-block"><h4>跟审动作</h4><div class="checklist">
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>在鲁班开启短信通知，左侧进入“开户管理 → 开户记录”。</span></label>
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>媒体筛选 Facebook，按请求 ID 找到本次申请。</span></label>
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>状态为“蓝标驳回”时点击感叹号，保存完整驳回原因。</span></label>
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>按原申请主体补资料并与鲁班商务确认，不换别家工厂资料重复提交。</span></label>
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>状态为“开户成功”后保存结果页并进入账户核对。</span></label>
+                  </div></div>
+                  <div class="screenshot-card"><button class="screenshot-button" type="button" data-zoom-image="assets/luban-course/12-rbe934lvc19rqu.png"><img class="guide-image" src="assets/luban-course/12-rbe934lvc19rqu.png" alt="鲁班开户记录及开户状态"></button><div class="screenshot-caption"><strong>图 12｜开户记录</strong>在状态栏查看成功、审核中或驳回；感叹号可查看驳回原因。</div></div>
+                </div>
+              </article>
+
+              <article id="chunjie-12" class="manual-step">
+                <p class="step-kicker">Step 12 · Account & Permissions</p>
+                <h3 data-edit>下户后核对账户，并给三人四类全部权限</h3>
+                <p class="step-lead" data-edit>先确认账户归属和设置，再邀请明如、纯姐、李瀚。权限范围固定为：公共主页＋BM＋广告账户＋财务全部权限。</p>
+                <div class="manual-grid">
+                  <div class="manual-block"><h4>核对与分权</h4><div class="checklist">
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>记录广告账户名称、ID、币种、时区、开通日期和所属 BM。</span></label>
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>确认广告账户位于正确工厂 BM，并关联正确公共主页。</span></label>
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>邀请明如、纯姐、李瀚，三人都配置主页完全控制、BM 完全控制、广告账户全部权限和财务权限。</span></label>
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>三人分别登录验权；“邀请已发送”不算完成，四类权限缺一项也不算完成。</span></label>
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>验权完成后，把广告账户 ID、BM、主页、币种、时区和最迟使用日期交给李瀚。</span></label>
+                  </div></div>
+                  <div><div class="manual-block"><h4>异常个人号</h4><div class="note warning" data-edit>个人号被封或无法使用时，从主页、BM、广告账户和财务权限中移除该号，再补入可用账号并重新验权。</div></div></div>
+                </div>
+              </article>
+
+              <article id="chunjie-13" class="manual-step">
+                <p class="step-kicker">Step 13 · Activation & Handover</p>
+                <h3 data-edit>30 天内启用、按现有口径记账，合同到期交付</h3>
+                <p class="step-lead" data-edit>开通后立即计算最迟使用日，推动李瀚完成首次合规投流；后续记账和合同到期交付按本工厂逐户完成。</p>
+                <div class="manual-grid">
+                  <div class="manual-block"><h4>收尾动作</h4><div class="checklist">
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>按开通日期计算 30 天内最迟使用日，明确发给李瀚并确认收到。</span></label>
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>李瀚完成首次合规投流后，确认账户已有实际使用记录。</span></label>
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>按团队现有口径记录充值、消耗、余额和凭证；第一个账户正常使用后再走后续开户。</span></label>
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>合同到期前整理 BM、主页、广告账户、余额账单和当前权限，并与明如、李瀚核对。</span></label>
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>给工厂指定接收人配置主页、BM、广告账户和财务全部权限，由对方登录验收。</span></label>
+                    <label class="check-row"><input type="checkbox" data-progress><span data-edit>取得书面验收后，再按合同约定移除三人权限并完成交付。</span></label>
+                  </div></div>
+                  <div><div class="manual-block"><h4>最终完成标准</h4><div class="note" data-edit>账户已在 30 天内启用；纯姐完成账务记录；合同到期时工厂已验收 BM、主页、广告账户和财务权限。</div></div></div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <footer class="manual-footer">
+            <div class="manual-position" data-position-text>第 1 / 13 步</div>
+            <div class="footer-actions"><button class="btn" type="button" data-prev-step>← 上一步</button><button class="btn btn-primary" type="button" data-next-step>下一步 →</button></div>
+          </footer>
+        </div>
+      </section>
+
+      <section id="lihanManual" class="manual-overlay lihan-manual" aria-hidden="true">
+        <div class="manual-shell">
+          <header class="manual-header">
+            <div class="manual-person">
+              <div class="avatar" aria-hidden="true">李</div>
+              <div><h2 data-edit>李瀚操作手册</h2><p data-edit>验权、投流上线、监控反馈和到期交付</p></div>
+            </div>
+            <div class="manual-actions">
+              <button class="btn btn-small" type="button" data-print-manual>打印手册</button>
+              <button class="btn btn-small" type="button" data-reset-progress>清空进度</button>
+              <button class="btn btn-small btn-primary close-manual" type="button" data-close-manual>返回人员首页</button>
+            </div>
+          </header>
+
+          <div class="manual-layout">
+            <aside class="manual-index" aria-label="李瀚 SOP 步骤">
+              <p class="manual-index-title">操作目录</p>
+              <div class="step-tabs">
+                <button class="step-tab" type="button" data-step-target="lihan-1" aria-selected="true"><span class="tab-num">1</span><span>接收投流资料</span></button>
+                <button class="step-tab" type="button" data-step-target="lihan-2" aria-selected="false"><span class="tab-num">2</span><span>验证四类权限</span></button>
+                <button class="step-tab" type="button" data-step-target="lihan-3" aria-selected="false"><span class="tab-num">3</span><span>上线前检查</span></button>
+                <button class="step-tab" type="button" data-step-target="lihan-4" aria-selected="false"><span class="tab-num">4</span><span>创建并上线广告</span></button>
+                <button class="step-tab" type="button" data-step-target="lihan-5" aria-selected="false"><span class="tab-num">5</span><span>首次使用确认</span></button>
+                <button class="step-tab" type="button" data-step-target="lihan-6" aria-selected="false"><span class="tab-num">6</span><span>监控和岗位反馈</span></button>
+                <button class="step-tab" type="button" data-step-target="lihan-7" aria-selected="false"><span class="tab-num">7</span><span>异常时停止操作</span></button>
+                <button class="step-tab" type="button" data-step-target="lihan-8" aria-selected="false"><span class="tab-num">8</span><span>合同到期交付</span></button>
+              </div>
+              <div class="manual-index-progress">
+                <div class="progress-line"><div class="progress-fill" data-manual-progress></div></div>
+                <div class="progress-meta"><span data-manual-progress-text>0 / 0 已完成</span><span>李瀚</span></div>
+              </div>
+            </aside>
+
+            <div class="manual-content">
+              <article id="lihan-1" class="manual-step is-active">
+                <p class="step-kicker">Step 01 · Handoff</p>
+                <h3 data-edit>接收完整投流资料</h3>
+                <p class="step-lead" data-edit>没有账户、素材、预算或审批时只做检查和草稿，不直接上线产生花费。</p>
+                <div class="manual-grid">
+                  <div class="manual-block">
+                    <h4>从纯姐接收</h4>
+                    <div class="checklist">
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>广告账户名称和广告账户 ID。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>正确工厂 BM、公共主页、币种、时区和财务权限邀请。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>账户开通日期和开通后 30 天的最迟使用日期。</span></label>
+                    </div>
+                    <h4 style="margin-top:20px">从明如接收</h4>
+                    <div class="checklist">
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>工厂主页链接、已发布视频链接、源素材和文案版本。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>推广网站和客户确认的内容限制事项。</span></label>
+                    </div>
+                  </div>
+                  <div><div class="manual-block"><h4>上线批准资料</h4><p data-edit>投放目标、国家/受众、预算、排期和上线审批人必须明确。</p></div></div>
+                </div>
+              </article>
+
+              <article id="lihan-2" class="manual-step">
+                <p class="step-kicker">Step 02 · Full Access</p>
+                <h3 data-edit>本人验证四类全部权限</h3>
+                <p class="step-lead" data-edit>使用自己的真实投流个人号登录，逐项验证主页、BM、广告账户和财务权限。</p>
+                <div class="manual-grid">
+                  <div class="manual-block">
+                    <h4>逐项验证</h4>
+                    <div class="checklist">
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>能够进入正确工厂公共主页，并看到完全控制权限。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>能够进入正确工厂 BM，并看到完全控制权限。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>能够进入正确广告账户，并拥有全部广告账户权限。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>能够访问对应财务和账单设置。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>保存四类权限截图并回复纯姐“李瀚验权完成”。</span></label>
+                    </div>
+                  </div>
+                  <div><div class="manual-block"><h4>发现缺权限</h4><div class="note warning" data-edit>不要借用别人的账号操作；截图指出缺少的具体权限，由纯姐补齐后重新验权。</div></div></div>
+                </div>
+              </article>
+
+              <article id="lihan-3" class="manual-step">
+                <p class="step-kicker">Step 03 · Preflight</p>
+                <h3 data-edit>广告上线前逐项检查</h3>
+                <p class="step-lead" data-edit>每次上线前先确认“工厂、账户、主页、网站、预算和素材”全部一致。</p>
+                <div class="manual-grid">
+                  <div class="manual-block">
+                    <h4>上线前检查表</h4>
+                    <div class="checklist">
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>当前广告账户 ID 与纯姐交接的工厂广告账户一致。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>广告对外身份选择正确工厂公共主页。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>推广网站链接可以正常打开，域名和落地内容正确。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>投放目标、国家/受众、预算、排期和停止条件已经批准。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>视频、文案、封面和素材版本与明如交接的已批准版本一致。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>先创建广告草稿，完成内部复核；未经上线批准不发布。</span></label>
+                    </div>
+                  </div>
+                  <div><div class="manual-block"><h4>六项一致</h4><div class="note" data-edit>工厂主体、BM、广告账户、公共主页、推广网站和素材必须属于同一项目。</div></div></div>
+                </div>
+              </article>
+
+              <article id="lihan-4" class="manual-step">
+                <p class="step-kicker">Step 04 · Launch</p>
+                <h3 data-edit>创建并上线广告</h3>
+                <p class="step-lead" data-edit>只在获授权的工厂广告账户中操作，使用正确主页身份和已经批准的预算方案。</p>
+                <div class="manual-grid">
+                  <div class="manual-block">
+                    <h4>上线顺序</h4>
+                    <div class="checklist">
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>进入正确广告账户，新建广告系列并选择已批准的投放目标。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>按照批准方案设置国家/受众、预算和排期。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>选择正确公共主页，上传已批准素材和文案。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>检查推广网站链接和预览页面，没有串到其他工厂。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>获得最终上线批准后发布广告。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>记录广告名称、上线时间、预算、素材版本和审核状态。</span></label>
+                    </div>
+                  </div>
+                  <div><div class="manual-block"><h4>完成标准</h4><p data-edit>广告已提交审核或正常投放，使用正确广告账户、主页、预算、网站和素材。</p></div></div>
+                </div>
+              </article>
+
+              <article id="lihan-5" class="manual-step">
+                <p class="step-kicker">Step 05 · First Use</p>
+                <h3 data-edit>完成 30 天内首次使用确认</h3>
+                <p class="step-lead" data-edit>按鲁班渠道提醒，账户开通后 30 天内不使用会被永久封禁；要在批准范围内完成实际投流并反馈。</p>
+                <div class="manual-grid">
+                  <div class="manual-block">
+                    <h4>确认动作</h4>
+                    <div class="checklist">
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>再次确认纯姐提供的开通日期和最迟使用日期。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>在期限前完成一笔经过批准的合规广告投放。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>确认广告账户后台已经产生实际使用记录。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>把“广告账户已使用”的确认和后台截图发给纯姐。</span></label>
+                    </div>
+                  </div>
+                  <div><div class="manual-block"><h4>提醒</h4><div class="note warning" data-edit>不能为了“占用账户”而在没有预算、素材或审批时擅自投放。</div></div></div>
+                </div>
+              </article>
+
+              <article id="lihan-6" class="manual-step">
+                <p class="step-kicker">Step 06 · Monitoring</p>
+                <h3 data-edit>监控广告并向两岗位反馈</h3>
+                <p class="step-lead" data-edit>李瀚负责投流后台的运行检查；金额信息交纯姐核对，素材反馈交明如处理。</p>
+                <div class="manual-grid">
+                  <div class="manual-block">
+                    <h4>执行动作</h4>
+                    <div class="checklist">
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>检查广告审核和投放状态，确认没有拒登、停投或账户限制。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>检查消耗和余额，确保没有超出批准预算或出现异常扣费。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>把广告账户消耗、余额和异常账单情况发给纯姐核对。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>把视频素材表现、需要补拍或需要调整的内容反馈给明如。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>所有汇报只使用实际后台数据，不承诺询盘数量、成本或转化率。</span></label>
+                    </div>
+                  </div>
+                  <div><div class="manual-block"><h4>岗位交接</h4><div class="handoff"><div class="handoff-row"><strong data-edit>交纯姐</strong><span data-edit>消耗、余额、异常扣费和账户状态</span></div><div class="handoff-row"><strong data-edit>交明如</strong><span data-edit>素材表现和内容迭代需求</span></div></div></div></div>
+                </div>
+              </article>
+
+              <article id="lihan-7" class="manual-step">
+                <p class="step-kicker">Step 07 · Stop & Escalate</p>
+                <h3 data-edit>账号或广告异常时停止操作</h3>
+                <p class="step-lead" data-edit>出现限制、异常扣费或资产归属不一致时，先停止扩大影响，再保存证据并通知两人。</p>
+                <div class="manual-grid">
+                  <div class="manual-block">
+                    <h4>处理顺序</h4>
+                    <div class="checklist">
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>立即停止新增广告、提高预算或继续充值。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>保存个人号、广告账户或广告提示的完整截图和发生时间。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>通知纯姐核对广告账户、账单和其余人员权限。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>通知明如核对主页、BM和其他有效个人号。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>在归属、权限或限制处理完成前，不继续上线或绕过限制。</span></label>
+                    </div>
+                  </div>
+                  <div><div class="manual-block"><h4>账号被封</h4><div class="note warning" data-edit>先确认另外两人仍有四类全部权限，再补替代账号；明如完成替换和验权后才移除被封账号。</div></div></div>
+                </div>
+              </article>
+
+              <article id="lihan-8" class="manual-step">
+                <p class="step-kicker">Step 08 · Contract Handover</p>
+                <h3 data-edit>合同到期完成投流交付</h3>
+                <p class="step-lead" data-edit>在工厂资产正式交付前，先按照工厂和合同要求处理活动广告、数据和未结费用。</p>
+                <div class="manual-grid">
+                  <div class="manual-block">
+                    <h4>交付动作</h4>
+                    <div class="checklist">
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>确认合同到期时间和工厂对活动广告的处理要求。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>按确认要求停止广告，或保留并交给工厂继续管理。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>导出合同期内投放报告，整理活动广告、预算和当前状态。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>把数据、未结消耗和广告状态交给纯姐核对。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>配合工厂接收人验证广告账户、广告和财务访问。</span></label>
+                      <label class="check-row"><input type="checkbox" data-progress><span data-edit>取得工厂书面验收后停止团队投流操作，并按合同约定撤权。</span></label>
+                    </div>
+                  </div>
+                  <div><div class="manual-block"><h4>交付完成标准</h4><div class="note" data-edit>活动广告状态明确、投放数据已交付、未结消耗已说明，工厂可以使用自己的权限继续管理广告账户。</div></div></div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <footer class="manual-footer">
+            <div class="manual-position" data-position-text>第 1 / 8 步</div>
+            <div class="footer-actions"><button class="btn" type="button" data-prev-step>← 上一步</button><button class="btn btn-primary" type="button" data-next-step>下一步 →</button></div>
+          </footer>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="imageLightbox" class="image-lightbox" aria-hidden="true" role="dialog" aria-label="流程截图放大预览">
+    <button class="lightbox-close" type="button" aria-label="关闭图片预览">×</button>
+    <img src="" alt="开户流程截图放大预览">
+  </div>
+
+  <script>
+    (() => {
+      const VERSION = 12;
+      const workspace = document.getElementById('workspace');
+      const initialHTML = workspace.innerHTML;
+      const saveState = document.getElementById('saveState');
+      const editBtn = document.getElementById('editBtn');
+      const importFile = document.getElementById('importFile');
+      const storageKey = 'facebook-three-person-sop:v12:' + encodeURIComponent(location.pathname || 'standalone');
+      const lightbox = document.getElementById('imageLightbox');
+      const lightboxImage = lightbox.querySelector('img');
+      let editMode = false;
+      let saveTimer = null;
+      let activeManual = null;
+
+      function setState(message, isError = false) {
+        saveState.textContent = message;
+        saveState.style.color = isError ? '#b42318' : '';
+      }
+
+      function formatTime(iso) {
+        return new Date(iso || Date.now()).toLocaleString('zh-CN', { hour12: false });
+      }
+
+      function stamp() {
+        const d = new Date();
+        const pad = value => String(value).padStart(2, '0');
+        return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes());
+      }
+
+      function applyEditMode(enabled) {
+        editMode = enabled;
+        document.body.classList.toggle('editing', enabled);
+        workspace.querySelectorAll('[data-edit]').forEach((el, index) => {
+          el.contentEditable = enabled ? 'true' : 'false';
+          el.setAttribute('role', 'textbox');
+          if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', '可编辑内容 ' + (index + 1));
+          el.spellcheck = true;
+        });
+        editBtn.textContent = enabled ? '完成编辑' : '编辑内容';
+        editBtn.classList.toggle('btn-primary', !enabled);
+      }
+
+      function payload() {
+        return { version: VERSION, updatedAt: new Date().toISOString(), html: workspace.innerHTML };
+      }
+
+      function saveLocal(showMessage = true) {
+        try {
+          const data = payload();
+          localStorage.setItem(storageKey, JSON.stringify(data));
+          setState((showMessage ? '已保存到本地 · ' : '自动保存 · ') + formatTime(data.updatedAt));
+          return data;
+        } catch (error) {
+          setState('本地保存失败，请导出备份', true);
+          return null;
+        }
+      }
+
+      function restoreLocal() {
+        try {
+          const raw = localStorage.getItem(storageKey);
+          if (!raw) {
+            setState('新版 SOP · 尚未保存本地进度');
+            return;
+          }
+          const data = JSON.parse(raw);
+          if (data.version === VERSION && typeof data.html === 'string') {
+            workspace.innerHTML = data.html;
+            setState('已读取本地进度 · ' + formatTime(data.updatedAt));
+          }
+        } catch (error) {
+          setState('本地进度读取失败，当前显示初始版', true);
+        }
+      }
+
+      function scheduleSave() {
+        clearTimeout(saveTimer);
+        setState('有未保存修改…');
+        saveTimer = setTimeout(() => saveLocal(false), 700);
+      }
+
+      function download(content, filename, type) {
+        const blob = new Blob([content], { type });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function allManuals() {
+        return [...workspace.querySelectorAll('.manual-overlay')];
+      }
+
+      function updateProgress(manual) {
+        const checks = [...manual.querySelectorAll('[data-progress]')];
+        const complete = checks.filter(input => input.checked).length;
+        const percent = checks.length ? Math.round(complete / checks.length * 100) : 0;
+        manual.querySelectorAll('[data-manual-progress]').forEach(el => el.style.width = percent + '%');
+        manual.querySelectorAll('[data-manual-progress-text]').forEach(el => el.textContent = complete + ' / ' + checks.length + ' 已完成');
+        workspace.querySelectorAll('[data-card-progress="' + manual.id + '"]').forEach(el => el.style.width = percent + '%');
+        workspace.querySelectorAll('[data-progress-text="' + manual.id + '"]').forEach(el => el.textContent = complete + ' / ' + checks.length + ' 已完成');
+      }
+
+      function updateAllProgress() {
+        allManuals().forEach(updateProgress);
+      }
+
+      function showStep(manual, stepId) {
+        const steps = [...manual.querySelectorAll('.manual-step')];
+        const target = manual.querySelector('#' + CSS.escape(stepId));
+        if (!target) return;
+        steps.forEach(step => step.classList.toggle('is-active', step === target));
+        manual.querySelectorAll('.step-tab').forEach(tab => tab.setAttribute('aria-selected', String(tab.dataset.stepTarget === stepId)));
+        const index = steps.indexOf(target);
+        const position = manual.querySelector('[data-position-text]');
+        if (position) position.textContent = '第 ' + (index + 1) + ' / ' + steps.length + ' 步';
+        const prev = manual.querySelector('[data-prev-step]');
+        const next = manual.querySelector('[data-next-step]');
+        if (prev) prev.disabled = index === 0;
+        if (next) {
+          next.disabled = index === steps.length - 1;
+          next.textContent = index === steps.length - 1 ? '已经是最后一步' : '下一步 →';
+        }
+        manual.querySelector('.manual-content').scrollTop = 0;
+      }
+
+      function openManual(id) {
+        const manual = document.getElementById(id);
+        if (!manual) return;
+        activeManual = manual;
+        manual.classList.add('is-open');
+        manual.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('manual-open');
+        const selected = manual.querySelector('.step-tab[aria-selected="true"]') || manual.querySelector('.step-tab');
+        if (selected) showStep(manual, selected.dataset.stepTarget);
+        updateProgress(manual);
+      }
+
+      function closeManual(manual) {
+        manual.classList.remove('is-open');
+        manual.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('manual-open');
+        activeManual = null;
+        saveLocal(false);
+      }
+
+      function moveStep(manual, direction) {
+        const steps = [...manual.querySelectorAll('.manual-step')];
+        const current = steps.findIndex(step => step.classList.contains('is-active'));
+        const next = Math.max(0, Math.min(steps.length - 1, current + direction));
+        showStep(manual, steps[next].id);
+      }
+
+      function openLightbox(src, alt) {
+        lightboxImage.src = src;
+        lightboxImage.alt = alt || '开户流程截图放大预览';
+        lightbox.classList.add('is-open');
+        lightbox.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('is-open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        lightboxImage.src = '';
+      }
+
+      editBtn.addEventListener('click', () => {
+        applyEditMode(!editMode);
+        if (!editMode) saveLocal(true);
+      });
+      document.getElementById('saveBtn').addEventListener('click', () => saveLocal(true));
+
+      document.getElementById('exportBtn').addEventListener('click', () => {
+        const data = saveLocal(true) || payload();
+        download(JSON.stringify(data, null, 2), 'facebook-three-person-sop-backup-' + stamp() + '.json', 'application/json;charset=utf-8');
+      });
+      document.getElementById('importBtn').addEventListener('click', () => importFile.click());
+      importFile.addEventListener('change', async event => {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        try {
+          const data = JSON.parse(await file.text());
+          if (data.version !== VERSION || typeof data.html !== 'string') throw new Error('version');
+          workspace.innerHTML = data.html;
+          applyEditMode(editMode);
+          updateAllProgress();
+          saveLocal(true);
+          setState('备份已导入 · ' + formatTime());
+        } catch (error) {
+          setState('导入失败：请选择新版三人 SOP 导出的 JSON 备份', true);
+        } finally {
+          event.target.value = '';
+        }
+      });
+
+      document.getElementById('exportHtmlBtn').addEventListener('click', () => {
+        saveLocal(false);
+        const clone = document.documentElement.cloneNode(true);
+        const cloneWorkspace = clone.querySelector('#workspace');
+        cloneWorkspace.innerHTML = workspace.innerHTML;
+        clone.querySelector('body').classList.remove('editing', 'manual-open');
+        clone.querySelectorAll('.manual-overlay').forEach(manual => { manual.classList.remove('is-open'); manual.setAttribute('aria-hidden', 'true'); });
+        clone.querySelectorAll('[data-edit]').forEach(el => el.contentEditable = 'false');
+        download('<!doctype html>\n' + clone.outerHTML, 'facebook-three-person-sop-' + stamp() + '.html', 'text/html;charset=utf-8');
+        setState('已导出包含当前进度的 HTML · ' + formatTime());
+      });
+
+      document.getElementById('resetBtn').addEventListener('click', () => {
+        if (!confirm('确定恢复初始版吗？所有编辑和勾选进度都会清空。建议先导出备份。')) return;
+        if (activeManual) closeManual(activeManual);
+        workspace.innerHTML = initialHTML;
+        try { localStorage.removeItem(storageKey); } catch (error) {}
+        applyEditMode(editMode);
+        updateAllProgress();
+        setState('已恢复初始版');
+      });
+
+      workspace.addEventListener('click', event => {
+        const zoom = event.target.closest('[data-zoom-image]');
+        if (zoom) {
+          const image = zoom.querySelector('img');
+          openLightbox(zoom.dataset.zoomImage, image && image.alt);
+          return;
+        }
+        const open = event.target.closest('[data-open-manual]');
+        if (open) {
+          if (editMode && event.target.closest('[data-edit]')) return;
+          openManual(open.dataset.openManual);
+          return;
+        }
+        const close = event.target.closest('[data-close-manual]');
+        if (close) { closeManual(close.closest('.manual-overlay')); return; }
+        const tab = event.target.closest('[data-step-target]');
+        if (tab) { showStep(tab.closest('.manual-overlay'), tab.dataset.stepTarget); return; }
+        const prev = event.target.closest('[data-prev-step]');
+        if (prev) { moveStep(prev.closest('.manual-overlay'), -1); return; }
+        const next = event.target.closest('[data-next-step]');
+        if (next) { moveStep(next.closest('.manual-overlay'), 1); return; }
+        const reset = event.target.closest('[data-reset-progress]');
+        if (reset) {
+          const manual = reset.closest('.manual-overlay');
+          if (confirm('清空此人的全部勾选进度吗？')) {
+            manual.querySelectorAll('[data-progress]').forEach(input => { input.checked = false; input.removeAttribute('checked'); });
+            updateProgress(manual);
+            saveLocal(true);
+          }
+          return;
+        }
+        if (event.target.closest('[data-print-manual]')) window.print();
+      });
+
+      lightbox.addEventListener('click', event => {
+        if (event.target === lightbox || event.target.closest('.lightbox-close')) closeLightbox();
+      });
+
+      workspace.addEventListener('change', event => {
+        if (!event.target.matches('[data-progress]')) return;
+        if (event.target.checked) event.target.setAttribute('checked', '');
+        else event.target.removeAttribute('checked');
+        updateProgress(event.target.closest('.manual-overlay'));
+        scheduleSave();
+      });
+      workspace.addEventListener('input', event => {
+        if (event.target.closest('[data-edit]')) scheduleSave();
+      });
+
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && lightbox.classList.contains('is-open')) { closeLightbox(); return; }
+        if (event.key === 'Escape' && activeManual) closeManual(activeManual);
+        const card = event.target.closest && event.target.closest('[data-open-manual]');
+        if (!activeManual && card && (event.key === 'Enter' || event.key === ' ')) {
+          event.preventDefault();
+          openManual(card.dataset.openManual);
+        }
+      });
+      window.addEventListener('beforeunload', () => {
+        if (saveTimer) { clearTimeout(saveTimer); saveLocal(false); }
+      });
+
+      restoreLocal();
+      applyEditMode(false);
+      updateAllProgress();
+    })();
+  </script>
+</body>
+</html>
